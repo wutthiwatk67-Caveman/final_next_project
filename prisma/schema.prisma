@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  name     String @db.VarChar(100)
+  email    String @unique(map: "email") @db.VarChar(100)
+  password String @db.VarChar(255)
+
+  @@map("users")
+}
+
+model DcShoe {
+  id          Int     @id @default(autoincrement())
+  modelName   String  @map("model_name") @db.VarChar(100)
+  price       Decimal @db.Decimal(10, 2)
+  imageUrl    String? @map("image_url") @db.Text
+  description String? @db.Text
+
+  @@map("dc_shoes")
+}
+
+model attractions {
+  id         Int     @id @default(autoincrement())
+  name       String  @db.VarChar(50)
+  detail     String  @db.VarChar(500)
+  coverimage String  @db.VarChar(100)
+  latitude   Decimal @db.Decimal(11, 7)
+  longitude  Decimal @db.Decimal(11, 7)
+}
